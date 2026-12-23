@@ -1,4 +1,4 @@
-# LLM Engineering Handbook - Full Project
+# AI Pipeline
 
 This project contains a small ETL pipeline built with ZenML. The pipeline reads structured data from a JSON file, or text from referenced files, and stores the resulting documents in MongoDB.
 
