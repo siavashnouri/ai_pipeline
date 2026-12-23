@@ -2,3 +2,4 @@
 .zen
 data
 __pycache__
+.env
