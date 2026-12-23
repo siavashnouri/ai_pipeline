@@ -1,6 +1,7 @@
 from pipelines.etl_pipeline import etl
 from argparse import ArgumentParser
 parser = ArgumentParser()
+import time
 main_subparsers = parser.add_subparsers(
         dest="resource",
         required=True,
@@ -34,7 +35,7 @@ run_parser.add_argument(
         help="Config file path (YML file) that contain pipeline input args"
     )
 def pipeline_run(config_file:str, run_name:str|None = None, enable_cache:bool=False):
-    pipeline_runner = etl.with_options(config_path=config_file, run_name=run_name,enable_cache=enable_cache)
+    pipeline_runner = etl.with_options(config_path=config_file,enable_cache=enable_cache, run_name=f"{run_name}_{time.time()}")
     pipeline_runner()
 
 
